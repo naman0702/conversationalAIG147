@@ -39,5 +39,13 @@ class ConversationMemory:
             "status": response.get("status"),
             "response": response.get("message"),
         })
-        
+
+    def get_context(self):
+        """Return snapshot of active conversation context."""
+        return deepcopy(self.context)
+
+    def get_history(self):
+        """Return snapshots of completed conversation turns."""
+        return deepcopy(self.history)
+
 
