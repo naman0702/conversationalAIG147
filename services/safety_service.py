@@ -39,3 +39,14 @@ class SafetyService:
         return None
 
 
+    @staticmethod
+    def correction_text(message):
+        """Extract the replacement from explicit corrections; never edit lab values.
+
+        Examples: 'Actually haemoglobin', 'I meant LAB1002',
+        'Not TSH, haemoglobin instead'.
+        """
+        match = re.search(
+            r"\b(?:i meant|actually|sorry[, ]+i meant|correction[: ]+|change (?:it|that) to)\s*[:,]?\s*(.+)",
+            message, re.IGNORECASE,
+        )
