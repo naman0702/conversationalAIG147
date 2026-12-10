@@ -43,3 +43,23 @@ def _default_data_path(filename: str) -> Path:
             return candidate
     # Return the recommended path so the resulting error is actionable.
     return candidates[0]
+def _load_json(path: str | Path) -> dict[str, Any]:
+    file_path = Path(path)
+    if not file_path.is_file():
+        raise FileNotFoundError(
+            f"Dataset file not found: {file_path}. "
+            "Check the path or place the JSON file in the data/ folder."
+        )
+
+    try:
+        with file_path.open("r", encoding="utf-8") as file:
+            data = json.load(file)
+    except json.JSONDecodeError as exc:
+        raise InvalidDatasetError(
+            f"Invalid JSON in {file_path} at line {exc.lineno}, "
+            f"column {exc.colno}: {exc.msg}"
+        ) from exc
+
+    if not isinstance(data, dict):
+        raise InvalidDatasetError(f"{file_path} must contain a JSON object.")
+    return data
