@@ -28,3 +28,6 @@ if re.fullmatch(r"(?:repeat(?: that)?|say that again|show (?:it|that) again)", t
         if re.fullmatch(r"(?:(?:what (?:is|are)|show(?: me)?|tell me) )?(?:(?:its|the|that|this) )?(?:reference |normal )?range", text):
             return "REFERENCE_RANGE"
 
+
+        if re.fullmatch(r"(?:is|was|are) (?:(?:it|that|this|the result|the value) )?(?:normal|high|low|within range|within the normal range|out of range)", text):
+            return "RANGE_COMPARISON"
