@@ -67,3 +67,20 @@ class SafetyService:
                 "message": "Which test should I use: " + ", ".join(tests) + "? Please choose one test.",
                 "candidates": list(tests),
             }
+
+
+
+ if not tests and re.search(r"\b(blood count|thyroid|blood test)\b", message, re.IGNORECASE):
+            return {
+                "status": "needs_clarification",
+                "message": "Please give the specific test name, such as TSH, Haemoglobin, White Blood Cell Count, or Platelet Count.",
+            }
+        return None
+
+    @staticmethod
+    def scope_response():
+        return {
+            "status": "unknown_intent",
+            "message": "I can explain laboratory report values, test descriptions, supplied reference ranges, and report summaries. Please ask a question about a laboratory report.",
+        }
+
