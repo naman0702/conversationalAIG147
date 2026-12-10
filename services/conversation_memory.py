@@ -27,4 +27,17 @@ class ConversationMemory:
         })
         self.history.clear()
         self.pending_request = None
+    def remember_turn(self, user_message, response):
+        """Store independent snapshot so caller edits cannot change memory."""
+        self.context["last_response"] = deepcopy(response)
+        self.history.append({
+            "timestamp": datetime.now().isoformat(),
+            "user_message": user_message,
+            "intent": response.get("intent"),
+            "report_id": response.get("report_id"),
+            "test_name": response.get("test_name"),
+            "status": response.get("status"),
+            "response": response.get("message"),
+        })
+        
 
