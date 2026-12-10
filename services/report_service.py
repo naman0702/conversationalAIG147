@@ -230,3 +230,65 @@ class LabReportService:
             "description": reference.get("description"),
             "citation": reference.get("source"),
         }
+def get_report_with_references(self, report_id: str) -> list[dict[str, Any]]:
+        """
+        Enrich every test in a report.
+
+        If a particular test has no matching guide entry, its error is returned
+        for that test instead of preventing other tests from being retrieved.
+        """
+        enriched = []
+        for test in self.get_all_results(report_id):
+            test_name = test.get("test_name") or test.get("test_id") or "Unknown"
+            try:
+                enriched.append(
+                    self.get_result_with_reference(report_id, test_name)
+                )
+            except DataServiceError as exc:
+                enriched.append({
+                    "report_id": report_id,
+                    "test_name": test_name,
+                    "error": str(exc),
+                })
+        return enriched
+
+
+# Convenience functions for simple use without managing a service instance.
+def load_report(report_id: str) -> dict[str, Any]:
+    return LabReportService().load_report(report_id)
+
+
+def get_test_result(report_id: str, test_name: str) -> dict[str, Any]:
+    return LabReportService().get_test_result(report_id, test_name)
+
+
+def get_all_results(report_id: str) -> list[dict[str, Any]]:
+    return LabReportService().get_all_results(report_id)
+
+
+def get_reference_range(reference_range_id: str) -> dict[str, Any]:
+    return LabReportService().get_reference_range(reference_range_id)
+
+
+def compare_result(value: float, lower: float, upper: float) -> str:
+    return LabReportService.compare_result(value, lower, upper)
+
+
+if __name__ == "__main__":
+    # Run: python services/report_service.py
+    service = LabReportService()
+    demo_report_id = "LAB1001"
+
+    print(f"\nReport: {demo_report_id}")
+    print("-" * 60)
+    for item in service.get_report_with_references(demo_report_id):
+        if "error" in item:
+            print(f"{item['test_name']}: ERROR - {item['error']}")
+            continue
+        ref = item["reference_range"]
+        print(
+            f"{item['test_name']}: {item['value']} {item['unit']} | "
+            f"Range: {ref['lower_bound']}-{ref['upper_bound']} {ref['unit']} | "
+            f"Status: {item['status']}"
+        )
+        print(f"  Source: {item['citation']}")
