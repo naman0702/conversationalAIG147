@@ -84,3 +84,18 @@ class SafetyService:
             "message": "I can explain laboratory report values, test descriptions, supplied reference ranges, and report summaries. Please ask a question about a laboratory report.",
         }
 
+@staticmethod
+    def retrieval_error(error, report_id, test_name):
+        """Translate known missing-data errors without supplying invented facts."""
+        if isinstance(error, TestNotFoundError):
+            return {
+                "status": "unavailable",
+                "message": f"The test '{test_name}' is unavailable in report {report_id}. Please choose a test included in that report.",
+            }
+        if isinstance(error, ReferenceRangeNotFoundError):
+            return {
+                "status": "incomplete_data",
+                "message": f"The reference range for {test_name} is unavailable in the supplied data. I cannot compare this result with a range or invent one.",
+            }
+        return {"status": "error", "message": str(error)}
+
