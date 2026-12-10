@@ -22,3 +22,12 @@ class SafetyService:
             r"|\b(should i|can i) take\b"
         )
 
+# Check the original text even if intent matching chose another task.
+        if intent == "MEDICATION_REQUEST" or re.search(medicine, text):
+            return {
+                "status": "unsupported_request",
+                "intent": "MEDICATION_REQUEST",
+                "message": "I cannot prescribe medicines or recommend doses. Please ask a qualified healthcare professional. I can explain the values and reference ranges in your laboratory report.",
+            }
+
+
