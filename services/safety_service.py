@@ -29,5 +29,13 @@ class SafetyService:
                 "intent": "MEDICATION_REQUEST",
                 "message": "I cannot prescribe medicines or recommend doses. Please ask a qualified healthcare professional. I can explain the values and reference ranges in your laboratory report.",
             }
+            
+    if intent == "DIAGNOSIS_REQUEST" or re.search(diagnosis, text):
+            return {
+                "status": "unsupported_request",
+                "intent": "DIAGNOSIS_REQUEST",
+                "message": "I cannot diagnose a condition from laboratory results. Please discuss diagnosis with a qualified healthcare professional. I can explain your report values and supplied reference ranges.",
+            }
+        return None
 
 
