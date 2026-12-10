@@ -20,4 +20,11 @@ TEST_TASKS = {
         text = re.sub(r"\s+", " ", text.lower().strip()).strip("?.! ")
         text = text.replace("what's", "what is").replace("it's", "it is")
         text = re.sub(r"^please ", "", text)
-   
+
+if re.fullmatch(r"(?:repeat(?: that)?|say that again|show (?:it|that) again)", text):
+            return (context or {}).get("last_intent") if (context or {}).get("last_intent") in cls.TEST_TASKS else "RESULT_EXPLANATION"
+        if re.fullmatch(r"(?:(?:what (?:is|was|are)|show(?: me)?|tell me|give me) )?(?:(?:its|their|the|that|this|previous)(?: test(?:'s)?)? )?(?:value|result|level)s?", text):
+            return "TEST_VALUE"
+        if re.fullmatch(r"(?:(?:what (?:is|are)|show(?: me)?|tell me) )?(?:(?:its|the|that|this) )?(?:reference |normal )?range", text):
+            return "REFERENCE_RANGE"
+
