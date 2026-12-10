@@ -13,6 +13,11 @@ TEST_TASKS = {
         "RANGE_THRESHOLDS", "RANGE_COMPARISON", "RESULT_EXPLANATION",
     }
 
+"""Add classmethods"""
 
-
+    @classmethod
+    def detect(cls, text, context, tests):
+        text = re.sub(r"\s+", " ", text.lower().strip()).strip("?.! ")
+        text = text.replace("what's", "what is").replace("it's", "it is")
+        text = re.sub(r"^please ", "", text)
    
