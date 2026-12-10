@@ -2,7 +2,7 @@ from services.report_service import DataServiceError
 
 from services.conversation_memory import ConversationMemory
 from services.safety_service import SafetyService
-from services.test_name_service import TestNameService
+from tests.test_name_service import TestNameService
 
 
 class ConversationManager:
