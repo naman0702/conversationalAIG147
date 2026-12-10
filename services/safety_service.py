@@ -50,3 +50,10 @@ class SafetyService:
             r"\b(?:i meant|actually|sorry[, ]+i meant|correction[: ]+|change (?:it|that) to)\s*[:,]?\s*(.+)",
             message, re.IGNORECASE,
         )
+
+   if match:
+            return match.group(1).strip()
+        match = re.match(r"\s*not\b.+?[,;]\s*(.+)", message, re.IGNORECASE)
+        if match:
+            return re.sub(r"\s+instead[.!?]*$", "", match.group(1), flags=re.IGNORECASE)
+        return None
