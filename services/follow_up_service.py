@@ -31,3 +31,6 @@ if re.fullmatch(r"(?:repeat(?: that)?|say that again|show (?:it|that) again)", t
 
         if re.fullmatch(r"(?:is|was|are) (?:(?:it|that|this|the result|the value) )?(?:normal|high|low|within range|within the normal range|out of range)", text):
             return "RANGE_COMPARISON"
+
+        if re.fullmatch(r"(?:what does (?:it|that|this|the result|the value) mean|explain(?: (?:it|that|this|more|further|the result))?|tell me more|can you elaborate|why(?: is (?:it|that|this)(?: high|low)?)?)", text):
+            return "RESULT_EXPLANATION"
