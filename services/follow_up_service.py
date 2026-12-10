@@ -34,3 +34,6 @@ if re.fullmatch(r"(?:repeat(?: that)?|say that again|show (?:it|that) again)", t
 
         if re.fullmatch(r"(?:what does (?:it|that|this|the result|the value) mean|explain(?: (?:it|that|this|more|further|the result))?|tell me more|can you elaborate|why(?: is (?:it|that|this)(?: high|low)?)?)", text):
             return "RESULT_EXPLANATION"
+
+     if re.fullmatch(r"(?:(?:what (?:is|does)|show(?: me)?|tell me) )?(?:its |the )?(?:definition|description|meaning)", text):
+            return "TEST_DEFINITION"
