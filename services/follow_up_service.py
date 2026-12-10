@@ -37,3 +37,9 @@ if re.fullmatch(r"(?:repeat(?: that)?|say that again|show (?:it|that) again)", t
 
      if re.fullmatch(r"(?:(?:what (?:is|does)|show(?: me)?|tell me) )?(?:its |the )?(?:definition|description|meaning)", text):
             return "TEST_DEFINITION"
+
+  # A new named test following 'and/what about' repeats the last test task.
+        if tests and re.match(r"^(?:what about|how about|and)\b", text):
+            last = (context or {}).get("last_intent")
+            return last if last in cls.TEST_TASKS else "RESULT_EXPLANATION"
+        return None
