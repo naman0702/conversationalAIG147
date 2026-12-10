@@ -57,3 +57,13 @@ class SafetyService:
         if match:
             return re.sub(r"\s+instead[.!?]*$", "", match.group(1), flags=re.IGNORECASE)
         return None
+        
+  @staticmethod
+    def ambiguity(message, tests):
+        """Ask rather than select the first of several plausible tests."""
+        if len(tests) > 1:
+            return {
+                "status": "needs_clarification",
+                "message": "Which test should I use: " + ", ".join(tests) + "? Please choose one test.",
+                "candidates": list(tests),
+            }
