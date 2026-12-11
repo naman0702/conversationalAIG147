@@ -99,3 +99,4 @@ class SafetyService:
                 "message": f"The reference range for {test_name} is unavailable in the supplied data. I cannot compare this result with a range or invent one.",
             }
         return {"status": "error", "message": str(error)}
+
