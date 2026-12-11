@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+<rect width="1600" height="900" fill="#F7F9FC"/>
+<text x="80" y="60" font-family="Arial, sans-serif" font-size="18" font-weight="700" text-anchor="start" fill="#3E70B4">LAB REPORT EXPLAINER</text>
+<text x="80" y="121" font-family="Arial, sans-serif" font-size="46" font-weight="700" text-anchor="start" fill="#172C49">High-level architecture</text>
+<text x="80" y="162" font-family="Arial, sans-serif" font-size="23" font-weight="400" text-anchor="start" fill="#60708A">Rule-based NLP  |  Synthetic coursework data  |  No LLM or external AI API</text>
+<rect x="100" y="205" width="390" height="105" rx="16" fill="#FFFFFF" stroke="#D7E0EE" stroke-width="2"/>
+<text x="295.0" y="248" font-family="Arial, sans-serif" font-size="25" font-weight="700" text-anchor="middle" fill="#163A66">Streamlit chat</text>
+<text x="295.0" y="283" font-family="Arial, sans-serif" font-size="20" font-weight="400" text-anchor="middle" fill="#52627A">Browser interface</text>
+<rect x="605" y="205" width="390" height="105" rx="16" fill="#FFFFFF" stroke="#D7E0EE" stroke-width="2"/>
+<text x="800.0" y="248" font-family="Arial, sans-serif" font-size="25" font-weight="700" text-anchor="middle" fill="#163A66">Terminal chat</text>
+<text x="800.0" y="283" font-family="Arial, sans-serif" font-size="20" font-weight="400" text-anchor="middle" fill="#52627A">Python input / output</text>
+<rect x="1110" y="205" width="390" height="105" rx="16" fill="#FFFFFF" stroke="#D7E0EE" stroke-width="2"/>
+<text x="1305.0" y="248" font-family="Arial, sans-serif" font-size="25" font-weight="700" text-anchor="middle" fill="#163A66">Jupyter notebook</text>
+<text x="1305.0" y="283" font-family="Arial, sans-serif" font-size="20" font-weight="400" text-anchor="middle" fill="#52627A">Demonstrations and experiments</text>
+<polyline points="295,310 295,340 800,340" fill="none" stroke="#7B8CA6" stroke-width="3"/>
+<polyline points="800,310 800,340 800,340" fill="none" stroke="#7B8CA6" stroke-width="3"/>
+<polyline points="1305,310 1305,340 800,340" fill="none" stroke="#7B8CA6" stroke-width="3"/>
+<polyline points="800,340 800,370" fill="none" stroke="#7B8CA6" stroke-width="3"/>
+<polygon points="800,370 794.0,358.0 806.0,358.0" fill="#7B8CA6"/>
+<rect x="510" y="370" width="580" height="120" rx="16" fill="#E7F0FD" stroke="#9CBCE7" stroke-width="2"/>
+<text x="800.0" y="413" font-family="Arial, sans-serif" font-size="25" font-weight="700" text-anchor="middle" fill="#163A66">Conversation Manager</text>
+<text x="800.0" y="448" font-family="Arial, sans-serif" font-size="20" font-weight="400" text-anchor="middle" fill="#52627A">Coordinates requests, context, and responses</text>
+<rect x="1180" y="370" width="320" height="120" rx="16" fill="#EEF5F2" stroke="#BCD5CB" stroke-width="2"/>
+<text x="1340.0" y="413" font-family="Arial, sans-serif" font-size="25" font-weight="700" text-anchor="middle" fill="#163A66">Session memory</text>
+<text x="1340.0" y="448" font-family="Arial, sans-serif" font-size="20" font-weight="400" text-anchor="middle" fill="#52627A">Active report and test</text>
+<text x="1340.0" y="477" font-family="Arial, sans-serif" font-size="20" font-weight="400" text-anchor="middle" fill="#52627A">History and pending question</text>
+<polyline points="1090,430 1180,430" fill="none" stroke="#7B8CA6" stroke-width="3"/>
+<polygon points="1180,430 1168.0,436.0 1168.0,424.0" fill="#7B8CA6"/>
+<polyline points="1180,430 1090,430" fill="none" stroke="#7B8CA6" stroke-width="3"/>
+<polygon points="1090,430 1102.0,424.0 1102.0,436.0" fill="#7B8CA6"/>
+<polyline points="800,490 800,530" fill="none" stroke="#7B8CA6" stroke-width="3"/>
+<polyline points="285,530 1315,530" fill="none" stroke="#7B8CA6" stroke-width="3"/>
+<polyline points="285,530 285,565" fill="none" stroke="#7B8CA6" stroke-width="3"/>
+<polygon points="285,565 279.0,553.0 291.0,553.0" fill="#7B8CA6"/>
+<polyline points="800,530 800,565" fill="none" stroke="#7B8CA6" stroke-width="3"/>
+<polygon points="800,565 794.0,553.0 806.0,553.0" fill="#7B8CA6"/>
+<polyline points="1315,530 1315,565" fill="none" stroke="#7B8CA6" stroke-width="3"/>
+<polygon points="1315,565 1309.0,553.0 1321.0,553.0" fill="#7B8CA6"/>
+<rect x="90" y="565" width="390" height="140" rx="16" fill="#FFFFFF" stroke="#D7E0EE" stroke-width="2"/>
+<text x="285.0" y="608" font-family="Arial, sans-serif" font-size="25" font-weight="700" text-anchor="middle" fill="#163A66">Understand &amp; validate</text>
+<text x="285.0" y="643" font-family="Arial, sans-serif" font-size="20" font-weight="400" text-anchor="middle" fill="#52627A">Intent and follow-up rules</text>
+<text x="285.0" y="672" font-family="Arial, sans-serif" font-size="20" font-weight="400" text-anchor="middle" fill="#52627A">Test names, typos, safety</text>
+<rect x="605" y="565" width="390" height="140" rx="16" fill="#FFFFFF" stroke="#D7E0EE" stroke-width="2"/>
+<text x="800.0" y="608" font-family="Arial, sans-serif" font-size="25" font-weight="700" text-anchor="middle" fill="#163A66">Retrieve report data</text>
+<text x="800.0" y="643" font-family="Arial, sans-serif" font-size="20" font-weight="400" text-anchor="middle" fill="#52627A">Report service</text>
+<text x="800.0" y="672" font-family="Arial, sans-serif" font-size="20" font-weight="400" text-anchor="middle" fill="#52627A">Result + linked reference range</text>
+<rect x="1120" y="565" width="390" height="140" rx="16" fill="#FFFFFF" stroke="#D7E0EE" stroke-width="2"/>
+<text x="1315.0" y="608" font-family="Arial, sans-serif" font-size="25" font-weight="700" text-anchor="middle" fill="#163A66">Build the answer</text>
+<text x="1315.0" y="643" font-family="Arial, sans-serif" font-size="20" font-weight="400" text-anchor="middle" fill="#52627A">Explanation service</text>
+<text x="1315.0" y="672" font-family="Arial, sans-serif" font-size="20" font-weight="400" text-anchor="middle" fill="#52627A">Values, comparisons, summaries</text>
+<polyline points="800,705 800,750" fill="none" stroke="#7B8CA6" stroke-width="3"/>
+<polygon points="800,750 794.0,738.0 806.0,738.0" fill="#7B8CA6"/>
+<polyline points="800,750 800,705" fill="none" stroke="#7B8CA6" stroke-width="3"/>
+<polygon points="800,705 806.0,717.0 794.0,717.0" fill="#7B8CA6"/>
+<rect x="510" y="750" width="580" height="100" rx="16" fill="#FFF6E7" stroke="#E5CFA7" stroke-width="2"/>
+<text x="800.0" y="793" font-family="Arial, sans-serif" font-size="25" font-weight="700" text-anchor="middle" fill="#163A66">Local JSON data</text>
+<text x="800.0" y="828" font-family="Arial, sans-serif" font-size="20" font-weight="400" text-anchor="middle" fill="#52627A">lab_reports.json  +  reference_ranges.json</text>
+<text x="95" y="794" font-family="Arial, sans-serif" font-size="19" font-weight="400" text-anchor="start" fill="#60708A">Responses return through the manager</text>
+<text x="95" y="823" font-family="Arial, sans-serif" font-size="19" font-weight="400" text-anchor="start" fill="#60708A">to the selected interface.</text>
+<text x="1150" y="801" font-family="Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start" fill="#60708A">Memory lasts for the session.</text>
+<text x="1150" y="830" font-family="Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start" fill="#60708A">No diagnosis or prescriptions.</text>
+</svg>

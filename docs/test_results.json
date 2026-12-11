@@ -1,0 +1,168 @@
+{
+  "run_at_ist": "2026-12-11T12:05:43+05:30",
+  "python": "3.14.4",
+  "command": "python -m unittest discover -s tests -v",
+  "tests_run": 31,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "successful": true,
+  "elapsed_seconds": 0.1954,
+  "records": [
+    {
+      "test": "test_conversation_memory.ConversationMemoryTests.test_explicit_question_replaces_pending_request",
+      "status": "PASS",
+      "seconds": 0.00428
+    },
+    {
+      "test": "test_conversation_memory.ConversationMemoryTests.test_failed_switch_keeps_previous_context",
+      "status": "PASS",
+      "seconds": 0.001975
+    },
+    {
+      "test": "test_conversation_memory.ConversationMemoryTests.test_new_report_clears_previous_test",
+      "status": "PASS",
+      "seconds": 0.001858
+    },
+    {
+      "test": "test_conversation_memory.ConversationMemoryTests.test_notebook_flow_remembers_report_and_test",
+      "status": "PASS",
+      "seconds": 0.003219
+    },
+    {
+      "test": "test_conversation_memory.ConversationMemoryTests.test_report_clarification_resumes_original_question",
+      "status": "PASS",
+      "seconds": 0.001428
+    },
+    {
+      "test": "test_conversation_memory.ConversationMemoryTests.test_snapshots_reset_and_separate_conversations",
+      "status": "PASS",
+      "seconds": 0.002086
+    },
+    {
+      "test": "test_conversation_memory.ConversationMemoryTests.test_test_clarification_resumes_range_question",
+      "status": "PASS",
+      "seconds": 0.001517
+    },
+    {
+      "test": "test_datasets.DatasetTests.test_all_records_have_matching_ranges_units_names_and_flags",
+      "status": "PASS",
+      "seconds": 0.009919
+    },
+    {
+      "test": "test_datasets.DatasetTests.test_new_tests_can_be_queried_and_followed_up",
+      "status": "PASS",
+      "seconds": 0.0059
+    },
+    {
+      "test": "test_generic_followups.GenericFollowUpTests.test_generic_tasks_across_multiple_tests",
+      "status": "PASS",
+      "seconds": 0.01977
+    },
+    {
+      "test": "test_generic_followups.GenericFollowUpTests.test_new_test_inherits_task_then_becomes_followup_subject",
+      "status": "PASS",
+      "seconds": 0.005896
+    },
+    {
+      "test": "test_generic_followups.GenericFollowUpTests.test_no_test_and_reset_ask_for_clarification",
+      "status": "PASS",
+      "seconds": 0.002296
+    },
+    {
+      "test": "test_range_questions.RangeQuestionTests.test_distinct_answers_and_contextual_thresholds",
+      "status": "PASS",
+      "seconds": 0.002728
+    },
+    {
+      "test": "test_range_questions.RangeQuestionTests.test_range_clarification_and_missing_data",
+      "status": "PASS",
+      "seconds": 0.002055
+    },
+    {
+      "test": "test_safety_service.SafetyTests.test_ambiguity_requires_selection_and_remembers_report",
+      "status": "PASS",
+      "seconds": 0.002831
+    },
+    {
+      "test": "test_safety_service.SafetyTests.test_corrections_update_state_and_retrieve_again",
+      "status": "PASS",
+      "seconds": 0.002971
+    },
+    {
+      "test": "test_safety_service.SafetyTests.test_diagnosis_and_medicine_declined_before_retrieval",
+      "status": "PASS",
+      "seconds": 0.001649
+    },
+    {
+      "test": "test_safety_service.SafetyTests.test_missing_range_never_generates_explanation",
+      "status": "PASS",
+      "seconds": 0.001716
+    },
+    {
+      "test": "test_safety_service.SafetyTests.test_missing_test",
+      "status": "PASS",
+      "seconds": 0.001727
+    },
+    {
+      "test": "test_safety_service.SafetyTests.test_unrecognized_correction_does_not_change_values",
+      "status": "PASS",
+      "seconds": 0.001618
+    },
+    {
+      "test": "test_safety_service.SafetyTests.test_vague_test_and_unrelated_question",
+      "status": "PASS",
+      "seconds": 0.003613
+    },
+    {
+      "test": "test_test_name_service.TestNameMatchingTests.test_ambiguous_fuzzy_match_does_not_choose",
+      "status": "PASS",
+      "seconds": 0.001609
+    },
+    {
+      "test": "test_test_name_service.TestNameMatchingTests.test_exact_and_misspelled_tests_require_selection",
+      "status": "PASS",
+      "seconds": 0.002241
+    },
+    {
+      "test": "test_test_name_service.TestNameMatchingTests.test_generic_matching_other_tests_and_multiword_aliases",
+      "status": "PASS",
+      "seconds": 0.004866
+    },
+    {
+      "test": "test_test_name_service.TestNameMatchingTests.test_misspelled_range_does_not_reuse_tsh",
+      "status": "PASS",
+      "seconds": 0.005199
+    },
+    {
+      "test": "test_test_name_service.TestNameMatchingTests.test_pronoun_followup_and_exact_test_have_no_suggestion",
+      "status": "PASS",
+      "seconds": 0.001788
+    },
+    {
+      "test": "test_test_name_service.TestNameMatchingTests.test_unrecognized_test_never_retrieves_previous_test",
+      "status": "PASS",
+      "seconds": 0.003224
+    },
+    {
+      "test": "test_value_questions.ValueQuestionTests.test_missing_report_clarifies_and_other_intents_still_work",
+      "status": "PASS",
+      "seconds": 0.002317
+    },
+    {
+      "test": "test_value_questions.ValueQuestionTests.test_short_value_requests_use_selected_report",
+      "status": "PASS",
+      "seconds": 0.005137
+    },
+    {
+      "test": "test_value_questions.ValueQuestionTests.test_value_followup_without_test_asks_for_one",
+      "status": "PASS",
+      "seconds": 0.001554
+    },
+    {
+      "test": "test_value_questions.ValueQuestionTests.test_value_followups_reuse_current_test",
+      "status": "PASS",
+      "seconds": 0.003594
+    }
+  ]
+}

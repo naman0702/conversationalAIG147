@@ -3,7 +3,7 @@ import unittest
 from unittest.mock import patch
 
 from test_conversation_memory import manager
-from services.test_name_service import TestNameService
+from tests.test_name_service import TestNameService
 
 
 class TestNameMatchingTests(unittest.TestCase):

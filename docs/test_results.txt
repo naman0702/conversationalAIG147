@@ -1,0 +1,136 @@
+Run: 2026-12-11T12:05:43+05:30
+Python: 3.14.4
+Command: python -m unittest discover -s tests -v
+
+test_explicit_question_replaces_pending_request (test_conversation_memory.ConversationMemoryTests.test_explicit_question_replaces_pending_request) ... ok
+test_failed_switch_keeps_previous_context (test_conversation_memory.ConversationMemoryTests.test_failed_switch_keeps_previous_context) ... ok
+test_new_report_clears_previous_test (test_conversation_memory.ConversationMemoryTests.test_new_report_clears_previous_test) ... ok
+test_notebook_flow_remembers_report_and_test (test_conversation_memory.ConversationMemoryTests.test_notebook_flow_remembers_report_and_test) ... ok
+test_report_clarification_resumes_original_question (test_conversation_memory.ConversationMemoryTests.test_report_clarification_resumes_original_question) ... ok
+test_snapshots_reset_and_separate_conversations (test_conversation_memory.ConversationMemoryTests.test_snapshots_reset_and_separate_conversations) ... ok
+test_test_clarification_resumes_range_question (test_conversation_memory.ConversationMemoryTests.test_test_clarification_resumes_range_question) ... ok
+test_all_records_have_matching_ranges_units_names_and_flags (test_datasets.DatasetTests.test_all_records_have_matching_ranges_units_names_and_flags) ... ok
+test_new_tests_can_be_queried_and_followed_up (test_datasets.DatasetTests.test_new_tests_can_be_queried_and_followed_up) ... ok
+test_generic_tasks_across_multiple_tests (test_generic_followups.GenericFollowUpTests.test_generic_tasks_across_multiple_tests) ... ok
+test_new_test_inherits_task_then_becomes_followup_subject (test_generic_followups.GenericFollowUpTests.test_new_test_inherits_task_then_becomes_followup_subject) ... ok
+test_no_test_and_reset_ask_for_clarification (test_generic_followups.GenericFollowUpTests.test_no_test_and_reset_ask_for_clarification) ... ok
+test_distinct_answers_and_contextual_thresholds (test_range_questions.RangeQuestionTests.test_distinct_answers_and_contextual_thresholds) ... ok
+test_range_clarification_and_missing_data (test_range_questions.RangeQuestionTests.test_range_clarification_and_missing_data) ... ok
+test_ambiguity_requires_selection_and_remembers_report (test_safety_service.SafetyTests.test_ambiguity_requires_selection_and_remembers_report) ... ok
+test_corrections_update_state_and_retrieve_again (test_safety_service.SafetyTests.test_corrections_update_state_and_retrieve_again) ... ok
+test_diagnosis_and_medicine_declined_before_retrieval (test_safety_service.SafetyTests.test_diagnosis_and_medicine_declined_before_retrieval) ... ok
+test_missing_range_never_generates_explanation (test_safety_service.SafetyTests.test_missing_range_never_generates_explanation) ... ok
+test_missing_test (test_safety_service.SafetyTests.test_missing_test) ... ok
+test_unrecognized_correction_does_not_change_values (test_safety_service.SafetyTests.test_unrecognized_correction_does_not_change_values) ... ok
+test_vague_test_and_unrelated_question (test_safety_service.SafetyTests.test_vague_test_and_unrelated_question) ... ok
+test_ambiguous_fuzzy_match_does_not_choose (test_test_name_service.TestNameMatchingTests.test_ambiguous_fuzzy_match_does_not_choose) ... ok
+test_exact_and_misspelled_tests_require_selection (test_test_name_service.TestNameMatchingTests.test_exact_and_misspelled_tests_require_selection) ... ok
+test_generic_matching_other_tests_and_multiword_aliases (test_test_name_service.TestNameMatchingTests.test_generic_matching_other_tests_and_multiword_aliases) ... ok
+test_misspelled_range_does_not_reuse_tsh (test_test_name_service.TestNameMatchingTests.test_misspelled_range_does_not_reuse_tsh) ... ok
+test_pronoun_followup_and_exact_test_have_no_suggestion (test_test_name_service.TestNameMatchingTests.test_pronoun_followup_and_exact_test_have_no_suggestion) ... ok
+test_unrecognized_test_never_retrieves_previous_test (test_test_name_service.TestNameMatchingTests.test_unrecognized_test_never_retrieves_previous_test) ... ok
+test_missing_report_clarifies_and_other_intents_still_work (test_value_questions.ValueQuestionTests.test_missing_report_clarifies_and_other_intents_still_work) ... ok
+test_short_value_requests_use_selected_report (test_value_questions.ValueQuestionTests.test_short_value_requests_use_selected_report) ... ok
+test_value_followup_without_test_asks_for_one (test_value_questions.ValueQuestionTests.test_value_followup_without_test_asks_for_one) ... ok
+test_value_followups_reuse_current_test (test_value_questions.ValueQuestionTests.test_value_followups_reuse_current_test) ... ok
+
+----------------------------------------------------------------------
+Ran 31 tests in 0.113s
+
+OK
+
+Captured demonstration output (not additional tests):
+
+User: What is TSH?
+Intent: TEST_DEFINITION
+Tests: ['TSH']
+Report: None
+Clarification: False
+
+User: What is my TSH value?
+Intent: TEST_VALUE
+Tests: ['TSH']
+Report: None
+Clarification: False
+
+User: Is my TSH normal?
+Intent: RANGE_COMPARISON
+Tests: ['TSH']
+Report: None
+Clarification: False
+
+User: Why is my TSH high?
+Intent: RANGE_COMPARISON
+Tests: ['TSH']
+Report: None
+Clarification: False
+
+User: Explain my entire report
+Intent: REPORT_SUMMARY
+Tests: []
+Report: None
+Clarification: False
+
+User: Explain my TSH and haemoglobin
+Intent: MULTI_TEST_EXPLANATION
+Tests: ['Haemoglobin', 'TSH']
+Report: None
+Clarification: False
+
+User: Do I have thyroid disease?
+Intent: DIAGNOSIS_REQUEST
+Tests: []
+Report: None
+Clarification: False
+
+User: Use report LAB1002
+Intent: CHANGE_REPORT
+Tests: []
+Report: LAB1002
+Clarification: False
+
+User: Tell me about my glucose
+Intent: UNKNOWN
+Tests: ['Fasting Glucose']
+Report: None
+Clarification: True
+
+User: Explain my TSH result
+Intent: RESULT_EXPLANATION
+Tests: ['TSH']
+Report: None
+
+User: Is my TSH within the normal range?
+Intent: RANGE_COMPARISON
+Tests: ['TSH']
+Report: None
+
+User: What is my haemoglobin value?
+Intent: TEST_VALUE
+Tests: ['Haemoglobin']
+Report: None
+
+User: Show my report summary
+Intent: REPORT_SUMMARY
+Tests: []
+Report: None
+
+User: What is my TSH value in LAB1001?
+Intent: TEST_VALUE
+Tests: ['TSH']
+Report: LAB1001
+
+User: Can you diagnose me?
+Intent: DIAGNOSIS_REQUEST
+Tests: []
+Report: None
+
+User: Should I take medicine for TSH?
+Intent: MEDICATION_REQUEST
+Tests: ['TSH']
+Report: None
+
+User: What about haemoglobin?
+Intent: RESULT_EXPLANATION
+Tests: ['Haemoglobin']
+Report: None

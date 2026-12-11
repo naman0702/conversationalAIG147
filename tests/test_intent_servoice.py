@@ -1,5 +1,5 @@
 
-from intent_service import IntentDetectionService
+from services.intent_service import IntentDetectionService
 
 engine = IntentDetectionService()
 

@@ -230,7 +230,7 @@ class LabReportService:
             "description": reference.get("description"),
             "citation": reference.get("source"),
         }
-def get_report_with_references(self, report_id: str) -> list[dict[str, Any]]:
+    def get_report_with_references(self, report_id: str) -> list[dict[str, Any]]:
         """
         Enrich every test in a report.
 
