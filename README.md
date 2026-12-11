@@ -1,4 +1,4 @@
-# Group 147 ? Laboratory Report Explainer
+## Group 147 ? Laboratory Report Explainer
 
 A conversational AI assignment that explains **synthetic laboratory reports**.
 Users select a report, ask about a test, and continue with short follow-up
